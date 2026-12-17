@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171715">
+  <meta name="description" content="Check the progress of a saved Vintage Timekeepers demo order.">
+  <title>Track an Order | VIT — Vintage Timekeepers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/products.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/tracking.js"></script>
+</head>
+<body data-page="tracking">
+  <header id="site-header"></header>
+  <main>
+    <section class="container page-intro center">
+      <p class="eyebrow">Here for the journey</p>
+      <h1>Track your order.</h1>
+      <p style="margin-inline:auto">Enter the order ID from your confirmation and the email address used at checkout.</p>
+    </section>
+    <section class="container section--tight">
+      <div class="tracking-card">
+        <form class="tracking-form" id="tracking-form" novalidate>
+          <label class="form-label" for="tracking-id">Order ID
+            <input class="field" id="tracking-id" name="orderId" placeholder="VIT-482913" autocomplete="off" required pattern="VIT-[0-9]{6}">
+          </label>
+          <label class="form-label" for="tracking-email">Email address
+            <input class="field" id="tracking-email" name="email" type="email" autocomplete="email" required maxlength="120">
+          </label>
+          <button class="button button--gold" type="submit">Find my order</button>
+        </form>
+        <p class="field-error" id="tracking-error" role="status" aria-live="polite"></p>
+        <section class="tracking-result" id="tracking-result" hidden aria-live="polite"></section>
+        <p class="notice small">Orders created in this demo are stored only in this browser. Use the same browser and email to track them.</p>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div class="toast" id="site-toast" aria-live="polite"></div>
+</body>
+</html>

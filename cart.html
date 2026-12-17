@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171715">
+  <meta name="description" content="Review your Vintage Timekeepers cart and place a demo order.">
+  <title>Your Cart | VIT — Vintage Timekeepers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/products.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/cart-page.js"></script>
+</head>
+<body data-page="cart">
+  <header id="site-header"></header>
+  <main>
+    <section class="container page-intro">
+      <p class="eyebrow">Your selection</p>
+      <h1>Your cart.</h1>
+      <p>Take another look at the pieces you've chosen. This is a demo checkout; no payment is collected.</p>
+    </section>
+    <section class="container section--tight">
+      <div class="empty-state" id="empty-cart" hidden>
+        <h2>Your cart is waiting.</h2>
+        <p>Find a watch that feels like yours, then come back here to check out.</p>
+        <a class="button button--gold" href="catalog.html">Browse watches</a>
+      </div>
+      <div class="cart-layout" id="cart-content">
+        <div class="cart-list" id="cart-items" aria-live="polite"></div>
+        <aside class="cart-summary" aria-labelledby="summary-title">
+          <h2 id="summary-title">Order summary</h2>
+          <div class="summary-row"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
+          <div class="summary-row"><span>Estimated shipping</span><strong id="cart-shipping">$0.00</strong></div>
+          <p class="shipping-hint" id="shipping-hint">Free shipping on orders over $150.</p>
+          <div class="summary-row summary-row--total"><span>Estimated total</span><strong id="cart-total">$0.00</strong></div>
+          <p class="notice small">No real payment is processed on this demo site.</p>
+          <form class="checkout-form" id="checkout-form" novalidate>
+            <h3>Delivery details</h3>
+            <label class="form-label" for="checkout-name">Full name
+              <input class="field" id="checkout-name" name="name" autocomplete="name" required minlength="2" maxlength="80">
+            </label>
+            <label class="form-label" for="checkout-email">Email address
+              <input class="field" id="checkout-email" name="email" type="email" autocomplete="email" required maxlength="120">
+            </label>
+            <label class="form-label" for="checkout-address">Delivery address
+              <textarea class="field" id="checkout-address" name="address" autocomplete="street-address" rows="3" required minlength="5" maxlength="240"></textarea>
+            </label>
+            <p class="field-error" id="checkout-error" aria-live="polite"></p>
+            <button class="button button--gold" id="place-order" type="submit">Place demo order</button>
+          </form>
+        </aside>
+      </div>
+      <div class="confirmation" id="order-confirmation" hidden aria-live="polite">
+        <h2>Thank you—your order is placed.</h2>
+        <p>Your demo order ID is:</p>
+        <div class="confirmation-code" id="confirmation-id"></div>
+        <p>Keep this ID and the email used at checkout to check your order status.</p>
+        <a class="button button--outline button--small" id="track-order-link" href="tracking.html">Track this order</a>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div class="toast" id="site-toast" aria-live="polite"></div>
+</body>
+</html>

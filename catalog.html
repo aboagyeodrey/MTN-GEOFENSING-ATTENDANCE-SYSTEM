@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171715">
+  <meta name="description" content="Browse the Vintage Timekeepers wristwatch collection. Search, filter by style, and compare prices.">
+  <title>Shop Watches | VIT — Vintage Timekeepers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/products.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/catalog.js"></script>
+</head>
+<body data-page="catalog">
+  <header id="site-header"></header>
+  <main>
+    <section class="container page-intro">
+      <p class="eyebrow">The VIT collection</p>
+      <h1>Find your next favorite.</h1>
+      <p>Browse watches by character, movement, or price. Use the filters to make your search feel a little more like you.</p>
+    </section>
+    <section class="container section--tight" aria-label="Watch catalog">
+      <div class="catalog-tools">
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+          <label class="sr-only" for="catalog-search">Search watches</label>
+          <input class="field" id="catalog-search" type="search" placeholder="Search watches, styles, movements">
+        </div>
+        <label class="sr-only" for="sort-products">Sort products</label>
+        <select class="select-field" id="sort-products">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-low">Price: Low to high</option>
+          <option value="price-high">Price: High to low</option>
+          <option value="name">Name: A to Z</option>
+        </select>
+        <button class="button button--outline button--small" id="reset-filters" type="button">Reset filters</button>
+      </div>
+      <div class="category-tabs" role="tablist" aria-label="Filter by watch category">
+        <button class="category-tab" type="button" role="tab" aria-controls="catalog-products" aria-selected="true" tabindex="0" data-category="All">All watches</button>
+        <button class="category-tab" type="button" role="tab" aria-controls="catalog-products" aria-selected="false" tabindex="-1" data-category="Men">Men</button>
+        <button class="category-tab" type="button" role="tab" aria-controls="catalog-products" aria-selected="false" tabindex="-1" data-category="Women">Women</button>
+        <button class="category-tab" type="button" role="tab" aria-controls="catalog-products" aria-selected="false" tabindex="-1" data-category="Vintage">Vintage</button>
+        <button class="category-tab" type="button" role="tab" aria-controls="catalog-products" aria-selected="false" tabindex="-1" data-category="Automatic">Automatic</button>
+        <button class="category-tab" type="button" role="tab" aria-controls="catalog-products" aria-selected="false" tabindex="-1" data-category="Limited">Limited</button>
+      </div>
+      <div class="filter-row">
+        <span>Price range</span>
+        <label class="sr-only" for="min-price">Minimum price in dollars</label>
+        <input class="field" id="min-price" type="number" min="0" max="5000" step="10" value="0" inputmode="numeric" style="max-width:125px">
+        <span aria-hidden="true">to</span>
+        <label class="sr-only" for="max-price">Maximum price in dollars</label>
+        <input class="field" id="max-price" type="number" min="0" max="5000" step="10" value="1000" inputmode="numeric" style="max-width:125px">
+        <span class="results-count" id="results-count" aria-live="polite"></span>
+      </div>
+      <div class="product-grid" id="catalog-products" aria-live="polite"></div>
+      <div class="empty-state" id="catalog-empty" hidden>
+        <h2>No watches match those filters.</h2>
+        <p>Try a different search or widen your price range.</p>
+        <button class="button button--outline" type="button" id="empty-reset">Clear filters</button>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div class="toast" id="site-toast" aria-live="polite"></div>
+</body>
+</html>
